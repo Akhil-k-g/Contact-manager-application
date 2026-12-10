@@ -1,0 +1,21 @@
+import React from "react";
+
+const ContactCard = ({ contacts }) => {
+  const { id, name, email } = contacts;
+  return (
+    <div className="flex items-center justify-between border-b border-gray-200 py-3 last:border-b-0">
+      <div className="flex items-center gap-3">
+        <i className="fa-solid fa-circle-user text-3xl text-gray-500"></i>
+        <div>
+          <div className="font-semibold text-gray-800">{name}</div>
+          <div className="text-sm text-gray-500">{email}</div>
+        </div>
+      </div>
+      <button title="Delete">
+        <i className="fa-solid fa-trash text-red-500 hover:text-red-700"></i>
+      </button>
+    </div>
+  );
+};
+
+export default ContactCard;
