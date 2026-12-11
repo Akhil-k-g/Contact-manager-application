@@ -5,37 +5,36 @@ import ContactList from "./components/ContactList";
 import AddContact from "./components/AddContact";
 
 const App = () => {
-  
   const Local_storage_key = "akhilkg5869@gmail.com";
 
-  const [contacts, setContacts] = useState(() => 
-    JSON.parse(localStorage.getItem(Local_storage_key))||[]
-);
+  const [contacts, setContacts] = useState(
+    () => JSON.parse(localStorage.getItem(Local_storage_key)) || [],
+  );
 
-
-  const [data, setData] = useState({
-    name: "",
-    email: "",
-  });
 
   const addContactHandler = (contact) => {
-    const newContacts = ([...contacts, contact]);
-    setContacts(newContacts)
-    localStorage.setItem(Local_storage_key,JSON.stringify(newContacts))
+    const newContacts = [...contacts,{...contact,id:crypto.randomUUID()}];
+    setContacts(newContacts);
    
+
+    localStorage.setItem(Local_storage_key, JSON.stringify(newContacts));
   };
- 
-
- 
 
 
+   const removeContacts =(id)=>{
+    const newContactList  = contacts.filter((item)=> id !== item.id)
+    setContacts(newContactList)
+     console.log(newContactList);
+     
+    localStorage.setItem(Local_storage_key,JSON.stringify(newContactList))
+   }
 
   return (
     <div>
       <Header />
 
       <AddContact addContactHandler={addContactHandler} />
-      <ContactList contacts={contacts} />
+      <ContactList contacts={contacts} removeContacts={removeContacts} />
     </div>
   );
 };

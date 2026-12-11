@@ -1,8 +1,8 @@
 import React from "react";
 
-const ContactCard = ({item}) => {
+const ContactCard = ({item,deleteContact}) => {
  
-  const {name,email}=item;
+  const {id,name,email}=item;
   
   return (
     <div className="flex items-center justify-between border-b border-gray-200 py-3 last:border-b-0">
@@ -14,7 +14,8 @@ const ContactCard = ({item}) => {
         </div>
       </div>
       <button title="Delete">
-        <i className="fa-solid fa-trash text-red-500 hover:text-red-700"></i>
+        <i className="fa-solid fa-trash text-red-500 hover:text-red-700" onClick={()=>{deleteContact(id); console.log(id,"the card calls the step 1 ");
+        }} ></i>
       </button>
     </div>
   );

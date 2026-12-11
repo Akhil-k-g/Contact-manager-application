@@ -1,11 +1,15 @@
 import React from "react";
 import ContactCard from "./ContactCard";
 
-const ContactList = ({contacts}) => {
-
+const ContactList = ({contacts,removeContacts}) => {
+   const deleteContact = (id)=>{
+      removeContacts(id)
+      console.log(id,"passing id into card component step 2");
+      
+   }
   const renderList = contacts && contacts.map((item,index) => (
-    <div key={index}>
-      <ContactCard item={item} />
+    <div key={item.id}>
+      <ContactCard item={item} deleteContact={deleteContact} />
     </div>
   ));
   return (
