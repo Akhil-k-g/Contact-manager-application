@@ -1,7 +1,9 @@
 import React from "react";
 
-const ContactCard = ({ contacts }) => {
-  const { id, name, email } = contacts;
+const ContactCard = ({item}) => {
+ 
+  const {name,email}=item;
+  
   return (
     <div className="flex items-center justify-between border-b border-gray-200 py-3 last:border-b-0">
       <div className="flex items-center gap-3">

@@ -1,28 +1,40 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "./App.css";
 import Header from "./components/Header";
 import ContactList from "./components/ContactList";
 import AddContact from "./components/AddContact";
 
 const App = () => {
-  const contacts = [
-    {
-      id:1,
-      "name":"Gokul",
-      "email":"Gokulkg123@gmail.com",
+  
+  const Local_storage_key = "akhilkg5869@gmail.com";
 
-    },
-      {
-      id:2,
-      "name":"Rahul",
-      "email":"Rahulkg123@gmail.com",
+  const [contacts, setContacts] = useState(() => 
+    JSON.parse(localStorage.getItem(Local_storage_key))||[]
+);
 
-    }
-  ]
+
+  const [data, setData] = useState({
+    name: "",
+    email: "",
+  });
+
+  const addContactHandler = (contact) => {
+    const newContacts = ([...contacts, contact]);
+    setContacts(newContacts)
+    localStorage.setItem(Local_storage_key,JSON.stringify(newContacts))
+   
+  };
+ 
+
+ 
+
+
+
   return (
     <div>
       <Header />
-      <AddContact />
+
+      <AddContact addContactHandler={addContactHandler} />
       <ContactList contacts={contacts} />
     </div>
   );
