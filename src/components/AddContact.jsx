@@ -1,11 +1,12 @@
 import React, { useState } from "react";
-
-const AddContact = ({ addContactHandler }) => {
+import {useNavigate} from "react-router-dom"
+const AddContact = (props) => {
+  const navigate = useNavigate()
   const [value, setValue] = useState(
     {
       id:"",
       name: "",
-      email: ""
+      email: "" 
     }
   );
   const addContact = (e) => {
@@ -15,8 +16,10 @@ const AddContact = ({ addContactHandler }) => {
       return;
     }
     
-    addContactHandler(value)
+    props.addContactHandler(value)
     setValue({name:"",email:""})
+    navigate("/")
+    
    
   };
 
