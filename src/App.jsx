@@ -6,63 +6,61 @@ import AddContact from "./components/AddContact";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import ContactDetail from "./components/ContactDetail";
 import api from "./api/contacts";
-
+import EditContact from "./components/EditContact";
 const App = () => {
-  
   const [contacts, setContacts] = useState([]);
 
+  //getData function when first load web
 
+  const retriveData = async () => {
+    const response = await api.get("/contact");
+    return response.data;
+  };
 
-//getData function when first load web
-
-
-   const retriveData = async ()=>{
-      const response = await api.get("/contact")
-      return response.data;
-   }
-   
-
-   useEffect(()=>{
-     
-       const getData = async ()=>{
-          
-       try {
-         const data = await retriveData()
-         setContacts(data)
-          
-       }catch (error) {
+  useEffect(() => {
+    const getData = async () => {
+      try {
+        const data = await retriveData();
+        setContacts(data);
+      } catch (error) {
         console.log(error.message);
-        
-       }
       }
-        getData()
-   },[])
-
-
-
-
+    };
+    getData();
+  }, []);
 
   //add contact function
 
   const addContactHandler = async (value) => {
-
     try {
-
       const response = await api.post("/contact", {
         ...value,
         id: crypto.randomUUID(),
       });
-     
+
       setContacts([...contacts, response.data]);
-
-
     } catch (error) {
       console.log(error.message);
-      
     }
   };
 
 
+
+
+  //edit contact function
+
+
+   const updateContactHandler =async(value)=>{
+      
+
+       const response= await api.put(`/contact/${value.id}`,value);
+       const {id,name,email} =response.data;
+       setContacts(contacts.map((item)=>{
+        return item.id === id ? response.data :item;
+       }))
+
+       
+   }
 
 
 
@@ -73,20 +71,15 @@ const App = () => {
     if (!conformation) return;
 
     try {
-
       await api.delete(`contact/${id}`);
 
       setContacts(contacts.filter((item) => item.id !== id));
-
     } catch (error) {
       console.log(error.message);
     }
   };
 
-
-
-  //  
-
+  //
 
   return (
     <div>
@@ -109,6 +102,12 @@ const App = () => {
           <Route
             path="/contact/:id"
             element={<ContactDetail contacts={contacts} />}
+          />
+          <Route
+            path={`/edit/:id`}
+            element={
+              <EditContact updateContactHandler={updateContactHandler} />
+            }
           />
         </Routes>
       </Router>

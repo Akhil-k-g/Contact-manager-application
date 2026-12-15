@@ -15,7 +15,16 @@ const ContactCard = ({ item, deleteContact }) => {
           </div>
         </Link>
       </div>
-      <button title="Delete"  >
+
+
+
+      <button title="Delete" className="w-28 "  > 
+        
+             <Link to={`/edit/${id}`} className="mr-5"  >
+             <i className="fa-solid fa-pen-to-square text-blue-500 hover:text-blue-700 cursor-pointer"></i>
+             </Link>
+        
+         
         <i
           className="fa-solid fa-trash text-red-500 hover:text-red-700 "
           onClick={() => {
@@ -23,7 +32,12 @@ const ContactCard = ({ item, deleteContact }) => {
             console.log(id, "the card calls the step 1 ");
           }}
         ></i>
+
+        
+
       </button>
+      
+
     </div>
   );
 };
