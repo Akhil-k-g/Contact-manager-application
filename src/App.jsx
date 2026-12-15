@@ -9,7 +9,8 @@ import api from "./api/contacts";
 import EditContact from "./components/EditContact";
 const App = () => {
   const [contacts, setContacts] = useState([]);
-
+  const [searchTerm, setSearchTerm] = useState("");
+  const [searchReasults, setSearchResults] = useState([]);
   //getData function when first load web
 
   const retriveData = async () => {
@@ -29,6 +30,43 @@ const App = () => {
     getData();
   }, []);
 
+
+
+
+
+
+  //search box
+
+  const searchHandler = (searchTerm) => {
+    setSearchTerm(searchTerm);
+
+    if (searchTerm !== "") {
+      console.log( "this for check 1");
+      
+      const NewContactList = contacts.filter(
+        (contact) => {
+          return `${contact.email} ${contact.name}`
+            .toLowerCase()
+            .includes(searchTerm.toLowerCase());
+        },
+        
+      );
+      console.log(NewContactList,"we can get search list");
+      
+      setSearchResults(NewContactList)
+    } 
+          
+    else {
+      console.log("working else condition first time");
+      const noSearch = contacts;
+      setSearchResults(noSearch);
+    }
+  };
+
+
+
+
+
   //add contact function
 
   const addContactHandler = async (value) => {
@@ -44,25 +82,17 @@ const App = () => {
     }
   };
 
-
-
-
   //edit contact function
 
-
-   const updateContactHandler =async(value)=>{
-      
-
-       const response= await api.put(`/contact/${value.id}`,value);
-       const {id,name,email} =response.data;
-       setContacts(contacts.map((item)=>{
-        return item.id === id ? response.data :item;
-       }))
-
-       
-   }
-
-
+  const updateContactHandler = async (value) => {
+    const response = await api.put(`/contact/${value.id}`, value);
+    const { id, name, email } = response.data;
+    setContacts(
+      contacts.map((item) => {
+        return item.id === id ? response.data : item;
+      }),
+    );
+  };
 
   //remove contact function
 
@@ -90,8 +120,10 @@ const App = () => {
             path="/"
             element={
               <ContactList
-                contacts={contacts}
+                contacts={searchTerm.length < 1 ? contacts : searchReasults}
                 removeContacts={removeContacts}
+                term={searchTerm}
+                searchHandler={searchHandler}
               />
             }
           />

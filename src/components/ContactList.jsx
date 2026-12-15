@@ -1,7 +1,13 @@
 import React from "react";
 import ContactCard from "./ContactCard";
 import { Link } from "react-router-dom";
-const ContactList = ({ contacts, removeContacts }) => {
+const ContactList = ({ contacts, removeContacts,term ,searchHandler}) => {
+ 
+   
+  const searchInput =(e)=>{ 
+  searchHandler(e.target.value);
+   
+  }
   const deleteContact = (id) => {
     removeContacts(id);
     console.log(id, "passing id into card component step 2");
@@ -24,6 +30,8 @@ const ContactList = ({ contacts, removeContacts }) => {
           <i className="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
           <input
             type="text"
+            value={term}
+            onChange={searchInput}
             placeholder="Search contacts..."
             className="w-full rounded-lg border border-gray-300 bg-white py-2 pl-10 pr-4 text-gray-700 placeholder-gray-400 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
           />
@@ -37,7 +45,7 @@ const ContactList = ({ contacts, removeContacts }) => {
           </Link>
         </div>
       </div>
-      {renderList}
+      {renderList.length > 0 ? renderList :  "No contact available"}
     </div>
   );
 };
