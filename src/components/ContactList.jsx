@@ -7,17 +7,19 @@ const ContactList = ({ contacts, removeContacts }) => {
     console.log(id, "passing id into card component step 2");
   };
 
-  const renderList =contacts &&  contacts.map((item, index) => (
-    <div key={item.id}>
-      <ContactCard item={item} deleteContact={deleteContact} />
-    </div>
-  ));
+  const renderList =
+    contacts &&
+    contacts.map((item, index) => (
+      <div key={item.id}>
+        <ContactCard item={item} deleteContact={deleteContact} />
+      </div>
+    ));
   return (
     <div className="p-6">
       <h1 className="mb-4 text-2xl font-semibold text-gray-800">
         Contact List
       </h1>
-    
+
       <div className="flex justify-baseline">
         <Link
           to="/add"

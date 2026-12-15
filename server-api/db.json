@@ -1,0 +1,30 @@
+{
+  "contact": [
+    {
+      "id": "4IlfJcxnrBE",
+      "name": "goukh",
+      "email": "akhikg5868@gmail.com"
+    },
+    {
+      "id": "Rk11mZ4T1Fc",
+      "name": "adhresh",
+      "email": "akhikg5868@gmail.com"
+    },
+    {
+      "id": "0yCWSc_4GDg",
+      "name": "rahul ",
+      "email": "akhikg5868@gmail.com"
+    },
+    {
+      "id": "qK7yDFaZ0oo",
+      "name": "sanjay",
+      "email": "akhikg5868@gmail.com"
+    },
+    {
+      "id": "uHM3oZypB0g",
+      "name": "goukh",
+      "email": "akhikg5868@gmail.com"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
