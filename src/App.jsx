@@ -34,39 +34,6 @@ const App = () => {
 
 
 
-
-  //search box
-
-  const searchHandler = (searchTerm) => {
-    setSearchTerm(searchTerm);
-
-    if (searchTerm !== "") {
-      console.log( "this for check 1");
-      
-      const NewContactList = contacts.filter(
-        (contact) => {
-          return `${contact.email} ${contact.name}`
-            .toLowerCase()
-            .includes(searchTerm.toLowerCase());
-        },
-        
-      );
-      console.log(NewContactList,"we can get search list");
-      
-      setSearchResults(NewContactList)
-    } 
-          
-    else {
-      console.log("working else condition first time");
-      const noSearch = contacts;
-      setSearchResults(noSearch);
-    }
-  };
-
-
-
-
-
   //add contact function
 
   const addContactHandler = async (value) => {
@@ -82,6 +49,9 @@ const App = () => {
     }
   };
 
+
+
+
   //edit contact function
 
   const updateContactHandler = async (value) => {
@@ -93,6 +63,9 @@ const App = () => {
       }),
     );
   };
+
+
+
 
   //remove contact function
 
@@ -120,10 +93,10 @@ const App = () => {
             path="/"
             element={
               <ContactList
-                contacts={searchTerm.length < 1 ? contacts : searchReasults}
+                contacts={contacts}
                 removeContacts={removeContacts}
-                term={searchTerm}
-                searchHandler={searchHandler}
+           
+              
               />
             }
           />
