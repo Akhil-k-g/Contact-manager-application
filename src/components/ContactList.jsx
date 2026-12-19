@@ -15,7 +15,7 @@ const ContactList = ({ contacts, removeContacts}) => {
   }
   const deleteContact = (id) => {
     removeContacts(id);
-    console.log(id, "passing id into card component step 2");
+    
   };
 
   const renderList =

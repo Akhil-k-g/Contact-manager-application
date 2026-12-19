@@ -1,19 +1,34 @@
 {
   "contact": [
     {
-      "id": "lsK1sj-cIsY",
-      "name": "goukh",
-      "email": "akhikg5868@gmail.com"
+      "id": "fgoHSSZ58o4",
+      "name": "rahul kg",
+      "email": "rahulkg123@gmail.com"
     },
     {
-      "id": "1onec1Ao6dE",
-      "name": "sanjay",
-      "email": "akhikg5868@gmail.com"
+      "id": "VykniTbXLAA",
+      "name": "sanju",
+      "email": "sanjuck@gmail.com"
     },
     {
-      "id": "lJfOOw_kk3E",
-      "name": "Akhil pmr",
-      "email": "akhikg5868@gmail.com"
+      "id": "4DZGv-7kuzM",
+      "name": "sivan",
+      "email": "sivan@gmail.com"
+    },
+    {
+      "id": "MLtVNS7CXRs",
+      "name": "abhi",
+      "email": "abhi12@gmail.com"
+    },
+    {
+      "id": "1bR1XQbDbLM",
+      "name": "ziya",
+      "email": "ziya@gmail.com"
+    },
+    {
+      "id": "-DqRsKkE2q8",
+      "name": "mani",
+      "email": "mani@gmail.com"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 
 const ContactDetail = ({ contacts }) => {
   const { id } = useParams();
-  console.log(id);
+
 
   const contact = contacts.find((items) => items.id === id);
 

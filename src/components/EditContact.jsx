@@ -2,41 +2,46 @@ import { useParams } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import React, { useEffect, useState } from "react";
 import api from "../api/contacts";
+import { useForm } from "react-hook-form";
+import { zodResolver } from '@hookform/resolvers/zod'
+import contactSchema  from "./Validation";
+
 const EditContact = (props) => {
   const { id } = useParams();
   const navigation = useNavigate();
-
-  const [value, setValue] = useState({
-    name: "",
-    email: "",
-  });
+  console
+  const {register,handleSubmit,reset,formState:{errors}} =useForm({
+   resolver:zodResolver(contactSchema),
+   defaultValues:{name:"",
+    email:""} 
+  })
 
   useEffect(() => {
-    const editvalue = async () => {
+
+      const editvalue = async () => {
       const response = await api.get(`/contact/${id}`);
-      setValue(response.data);
+      reset(response.data)
     };
     editvalue();
   }, []);
 
-  const editContacts = (e) => {
-    e.preventDefault();
-    if (value.name === "" || value.email === "") {
-      alert("all fields are required");
-      return;
-    }
-
-    props.updateContactHandler(value);
+  const editContacts = (value) => {
+   
+    const AddId = {id,...value}
+   
+    
+    props.updateContactHandler(AddId);
+    reset()
     navigation("/");
   };
 
   return (
     <div className="mt-8 rounded-lg bg-white p-6 shadow-md">
       <h2 className="mb-4 text-2xl font-semibold text-gray-800">
-        Edit Contact
+         Update Contact
       </h2>
 
-      <form className="space-y-4" onSubmit={editContacts}>
+      <form className="space-y-4" onSubmit={handleSubmit(editContacts)}>
         <div>
           <label
             htmlFor="name"
@@ -46,12 +51,11 @@ const EditContact = (props) => {
           </label>
           <input
             type="text"
-            value={value.name}
-            name="name"
             placeholder="Enter name"
             className="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none"
-            onChange={(e) => setValue({ ...value, name: e.target.value })}
+            {...register("name")}
           />
+          {errors.name && <p>{errors.name.message}</p>}
         </div>
 
         <div>
@@ -63,19 +67,18 @@ const EditContact = (props) => {
           </label>
           <input
             type="email"
-            value={value.email}
-            name="email"
             placeholder="Enter email"
             className="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none"
-            onChange={(e) => setValue({ ...value, email: e.target.value })}
+            {...register("email")}
           />
+          {errors.email && <p>{errors.email.message}</p>}
         </div>
 
         <button
           type="submit"
           className="w-full rounded-md bg-blue-600 py-2 font-medium text-white hover:bg-blue-700"
         >
-          Edit
+          update
         </button>
       </form>
     </div>

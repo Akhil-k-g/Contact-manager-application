@@ -1,36 +1,36 @@
 import React, { useState } from "react";
 import {useNavigate} from "react-router-dom"
-  const AddContact = (props) => {
-  const navigate = useNavigate()
-  const [value, setValue] = useState(
-    {
-      id:"",
-      name: "",
-      email: "" 
-    }
-  );
-  const addContact = (e) => {
-    e.preventDefault();
-    if(value.name ==="" || value.email ===""){
-      alert("all fields are required")
-      return;
-    }
-    
-    props.addContactHandler(value)
-    setValue({name:"",email:""})
-    navigate("/")
-    
-   
-  };
+import {useForm} from 'react-hook-form'
+import contactSchema from './Validation'
+import {zodResolver} from '@hookform/resolvers/zod'
 
+
+const AddContact = (props) => {
+  const navigate = useNavigate()
+ 
+  const {register,handleSubmit,reset,formState:{errors}} =useForm({
+    resolver:zodResolver(contactSchema),
+    defaultValues:{name:"",email:""}
+  })
+ 
+  const addContact = (data) => {
+   
+    
+    const just = ({ id: Date.now(), ...data });
+    props.addContactHandler(just)
+    reset()
+    navigate("/")
+  };
+  
+ 
   return (
     <div className="mt-8 rounded-lg bg-white p-6 shadow-md">
       <h2 className="mb-4 text-2xl font-semibold text-gray-800">Add Contact</h2>
 
-      <form className="space-y-4" onSubmit={addContact}>
+      <form className="space-y-4" onSubmit={handleSubmit(addContact)}>
         <div>
           <label
-            htmlFor="name"
+            htmlFor=""
             className="mb-1 block text-sm font-medium text-gray-700"
           >
           
@@ -38,17 +38,17 @@ import {useNavigate} from "react-router-dom"
           </label>
           <input
             type="text"
-            value={value.name}
-            name="name"
+           
             placeholder="Enter name"
             className="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none"
-            onChange={(e) => setValue({...value,name:e.target.value})}
+           {...register("name")}
           />
+           {errors.name && <p>{errors.name.message}</p> }
         </div>
 
         <div>
           <label
-            htmlFor="email"
+            htmlFor=""
             className="mb-1 block text-sm font-medium text-gray-700"
           >
            
@@ -56,12 +56,12 @@ import {useNavigate} from "react-router-dom"
           </label>
           <input
             type="email"
-            value={value.email}
-            name="email"
+          
             placeholder="Enter email"
             className="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none"
-            onChange={(e) => setValue({...value,email:e.target.value})}
+            {...register("email")}
           />
+          {errors.email && <p>{errors.email.message}</p> }
         </div>
 
         <button

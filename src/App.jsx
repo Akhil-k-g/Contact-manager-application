@@ -7,6 +7,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import ContactDetail from "./components/ContactDetail";
 import api from "./api/contacts";
 import EditContact from "./components/EditContact";
+
 const App = () => {
   const [contacts, setContacts] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
@@ -17,6 +18,8 @@ const App = () => {
     const response = await api.get("/contact");
     return response.data;
   };
+
+
 
   useEffect(() => {
     const getData = async () => {
@@ -37,10 +40,11 @@ const App = () => {
   //add contact function
 
   const addContactHandler = async (value) => {
+   
+    
     try {
       const response = await api.post("/contact", {
-        ...value,
-        id: crypto.randomUUID(),
+        ...value
       });
 
       setContacts([...contacts, response.data]);
@@ -55,8 +59,11 @@ const App = () => {
   //edit contact function
 
   const updateContactHandler = async (value) => {
+    
     const response = await api.put(`/contact/${value.id}`, value);
+
     const { id, name, email } = response.data;
+
     setContacts(
       contacts.map((item) => {
         return item.id === id ? response.data : item;
@@ -89,16 +96,10 @@ const App = () => {
       <Header />
       <Router>
         <Routes>
+
           <Route
             path="/"
-            element={
-              <ContactList
-                contacts={contacts}
-                removeContacts={removeContacts}
-           
-              
-              />
-            }
+            element={<ContactList contacts={contacts} removeContacts={removeContacts} />}
           />
           <Route
             path="/add"
@@ -114,7 +115,9 @@ const App = () => {
               <EditContact updateContactHandler={updateContactHandler} />
             }
           />
+          
         </Routes>
+
       </Router>
     </div>
   );

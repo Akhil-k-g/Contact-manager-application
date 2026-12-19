@@ -29,7 +29,7 @@ const ContactCard = ({ item, deleteContact }) => {
           className="fa-solid fa-trash text-red-500 hover:text-red-700 "
           onClick={() => {
             deleteContact(id);
-            console.log(id, "the card calls the step 1 ");
+          
           }}
         ></i>
 
