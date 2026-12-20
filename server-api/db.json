@@ -1,34 +1,104 @@
 {
   "contact": [
     {
-      "id": "fgoHSSZ58o4",
-      "name": "rahul kg",
-      "email": "rahulkg123@gmail.com"
+      "id": "-DqRsKkE2q8",
+      "name": "mani",
+      "email": "mani@gmail.com"
     },
     {
-      "id": "VykniTbXLAA",
-      "name": "sanju",
-      "email": "sanjuck@gmail.com"
+      "id": "ey7gAhlYjGM",
+      "name": "sanil",
+      "email": "sanil@gmail.com"
     },
     {
-      "id": "4DZGv-7kuzM",
-      "name": "sivan",
-      "email": "sivan@gmail.com"
+      "id": "nmRzyYGuRgI",
+      "name": "lima",
+      "email": "lima@gmail.com"
     },
     {
-      "id": "MLtVNS7CXRs",
-      "name": "abhi",
-      "email": "abhi12@gmail.com"
+      "id": "ktpqsDRGEY0",
+      "name": "aswin",
+      "email": "aswin@gmail.com"
     },
     {
-      "id": "1bR1XQbDbLM",
+      "id": "PQ0wJP8nZn4",
+      "name": "aswathi",
+      "email": "aswathi@gmail.com"
+    },
+    {
+      "id": "EJYxWQDtY90",
+      "name": "sayoojya",
+      "email": "sayoojya@gmail.com"
+    },
+    {
+      "id": "BBBztAd9L-Q",
+      "name": "akshaya",
+      "email": "akshaya@gmail.com"
+    },
+    {
+      "id": "NmDcUn1PJSc",
+      "name": "abhijith",
+      "email": "abhijith@gmail.com"
+    },
+    {
+      "id": "O5I9lNs1_4k",
+      "name": "malavika",
+      "email": "malavika@gmail.com"
+    },
+    {
+      "id": "s3SlCnYPgjE",
+      "name": "manju",
+      "email": "manju@gmail.com"
+    },
+    {
+      "id": "3mQ5h05Dz4E",
       "name": "ziya",
       "email": "ziya@gmail.com"
     },
     {
-      "id": "-DqRsKkE2q8",
-      "name": "mani",
-      "email": "mani@gmail.com"
+      "id": "nEpkEw9oPXY",
+      "name": "sanju",
+      "email": "sanju@gmail.com"
+    },
+    {
+      "id": "1XEXeSoNc6Q",
+      "name": "namitha",
+      "email": "namitha@gmail.com"
+    },
+    {
+      "id": "fmLDqORlQDo",
+      "name": "akhila",
+      "email": "akhila@gmail.com"
+    },
+    {
+      "id": "5OyyUkITHxo",
+      "name": "syam",
+      "email": "syam@gmail.com"
+    },
+    {
+      "id": "1ZBU0JZBVvE",
+      "name": "jibin",
+      "email": "jibin@gmail.com"
+    },
+    {
+      "id": "CBrW-8U7deI",
+      "name": "aswarya",
+      "email": "aswarya@gmail.com"
+    },
+    {
+      "id": "oYjdAKERJM4",
+      "name": "sonu",
+      "email": "sonu@gmail.com"
+    },
+    {
+      "id": "I0RX_ld1WtI",
+      "name": "soniya",
+      "email": "soniya@gmail.com"
+    },
+    {
+      "id": "jWVOfXyEZBo",
+      "name": "ammu",
+      "email": "ammu@gmail.com"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -7,11 +7,19 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import ContactDetail from "./components/ContactDetail";
 import api from "./api/contacts";
 import EditContact from "./components/EditContact";
+import Pagination from "./components/Pagination";
 
+const numberOfItem = 5  
 const App = () => {
   const [contacts, setContacts] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [searchReasults, setSearchResults] = useState([]);
+  const [currentPage,setCurrentPage] =useState(1)
+
+ 
+
+
+  
   //getData function when first load web
 
   const retriveData = async () => {
@@ -21,16 +29,30 @@ const App = () => {
 
 
 
+ //creating pagination   
+
+ 
+  const totalPage = Math.max(1,Math.ceil(contacts.length/numberOfItem))
+  const safePage =Math.min(currentPage,totalPage)
+  const StartIndex =(safePage-1)*numberOfItem
+  const currentContact = contacts.slice(StartIndex,StartIndex+numberOfItem)
+ 
+
+
   useEffect(() => {
+
     const getData = async () => {
       try {
         const data = await retriveData();
         setContacts(data);
-      } catch (error) {
+      } 
+      catch (error) {
         console.log(error.message);
       }
     };
+
     getData();
+
   }, []);
 
 
@@ -38,6 +60,7 @@ const App = () => {
 
 
   //add contact function
+
 
   const addContactHandler = async (value) => {
    
@@ -48,6 +71,9 @@ const App = () => {
       });
 
       setContacts([...contacts, response.data]);
+      const newPage = (Math.ceil(contacts.length+1/numberOfItem))
+      setCurrentPage(newPage)
+      
     } catch (error) {
       console.log(error.message);
     }
@@ -99,11 +125,17 @@ const App = () => {
 
           <Route
             path="/"
-            element={<ContactList contacts={contacts} removeContacts={removeContacts} />}
-          />
+            element={ <>
+             <ContactList contacts={currentContact} removeContacts={removeContacts} />
+             <Pagination   currentPage={safePage} totalPage={totalPage}
+             onPageChange={setCurrentPage}/> 
+              </> }
+            />
+           
           <Route
             path="/add"
-            element={<AddContact addContactHandler={addContactHandler} />}
+            element={<AddContact addContactHandler={addContactHandler} /> 
+            }
           />
           <Route
             path="/contact/:id"

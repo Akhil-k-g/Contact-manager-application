@@ -18,7 +18,7 @@ const AddContact = (props) => {
     
     const just = ({ id: Date.now(), ...data });
     props.addContactHandler(just)
-    reset()
+
     navigate("/")
   };
   
@@ -30,7 +30,7 @@ const AddContact = (props) => {
       <form className="space-y-4" onSubmit={handleSubmit(addContact)}>
         <div>
           <label
-            htmlFor=""
+          
             className="mb-1 block text-sm font-medium text-gray-700"
           >
           
@@ -48,7 +48,7 @@ const AddContact = (props) => {
 
         <div>
           <label
-            htmlFor=""
+          
             className="mb-1 block text-sm font-medium text-gray-700"
           >
            
