@@ -7,10 +7,10 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import ContactDetail from "./components/ContactDetail";
 import api from "./api/contacts";
 import EditContact from "./components/EditContact";
-import Pagination from "./components/Pagination";
+import { numberOfItem } from "./components/Constant";
 
-const numberOfItem = 5  
 const App = () => {
+
   const [contacts, setContacts] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [searchReasults, setSearchResults] = useState([]);
@@ -31,11 +31,7 @@ const App = () => {
 
  //creating pagination   
 
- 
-  const totalPage = Math.max(1,Math.ceil(contacts.length/numberOfItem))
-  const safePage =Math.min(currentPage,totalPage)
-  const StartIndex =(safePage-1)*numberOfItem
-  const currentContact = contacts.slice(StartIndex,StartIndex+numberOfItem)
+
  
 
 
@@ -71,9 +67,7 @@ const App = () => {
       });
 
       setContacts([...contacts, response.data]);
-      const newPage = (Math.ceil(contacts.length+1/numberOfItem))
-      setCurrentPage(newPage)
-      
+      setCurrentPage(Math.ceil((contacts.length + 1) / numberOfItem));
     } catch (error) {
       console.log(error.message);
     }
@@ -125,11 +119,9 @@ const App = () => {
 
           <Route
             path="/"
-            element={ <>
-             <ContactList contacts={currentContact} removeContacts={removeContacts} />
-             <Pagination   currentPage={safePage} totalPage={totalPage}
-             onPageChange={setCurrentPage}/> 
-              </> }
+            element={ 
+             <ContactList contacts={contacts} removeContacts={removeContacts} currentPage={currentPage} setCurrentPage={setCurrentPage} />
+             }
             />
            
           <Route

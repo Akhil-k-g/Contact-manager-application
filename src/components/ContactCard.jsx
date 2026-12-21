@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 
-const ContactCard = ({ item, deleteContact }) => {
+const ContactCard = ({ item, removeContacts }) => {
   const { id, name, email } = item;
 
   return (
@@ -28,7 +28,7 @@ const ContactCard = ({ item, deleteContact }) => {
         <i
           className="fa-solid fa-trash text-red-500 hover:text-red-700 "
           onClick={() => {
-            deleteContact(id);
+            removeContacts(id);
           
           }}
         ></i>

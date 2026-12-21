@@ -1,16 +1,6 @@
 {
   "contact": [
     {
-      "id": "-DqRsKkE2q8",
-      "name": "mani",
-      "email": "mani@gmail.com"
-    },
-    {
-      "id": "ey7gAhlYjGM",
-      "name": "sanil",
-      "email": "sanil@gmail.com"
-    },
-    {
       "id": "nmRzyYGuRgI",
       "name": "lima",
       "email": "lima@gmail.com"
@@ -87,18 +77,28 @@
     },
     {
       "id": "oYjdAKERJM4",
-      "name": "sonu",
+      "name": "sonu p",
       "email": "sonu@gmail.com"
     },
     {
-      "id": "I0RX_ld1WtI",
-      "name": "soniya",
-      "email": "soniya@gmail.com"
+      "id": "EdGdSD_Gh1A",
+      "name": "parvathi",
+      "email": "parvathi@gmail.com"
     },
     {
-      "id": "jWVOfXyEZBo",
-      "name": "ammu",
-      "email": "ammu@gmail.com"
+      "id": "2755kFYIueU",
+      "name": "ani",
+      "email": "ani@gmail.com"
+    },
+    {
+      "id": "NxfYI-ihLVw",
+      "name": "amaya",
+      "email": "amaya@gmail.com"
+    },
+    {
+      "id": "koUwcLbQmaQ",
+      "name": "jinnu",
+      "email": "jinnu@gmail.com"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

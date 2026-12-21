@@ -2,33 +2,40 @@ import React from "react";
 import ContactCard from "./ContactCard";
 import { Link } from "react-router-dom";
 import {useState} from "react"
+import Pagination from "./Pagination";
+import { numberOfItem } from "./Constant";
+const ContactList = ({ contacts, removeContacts,currentPage,setCurrentPage}) => {
 
-const ContactList = ({ contacts, removeContacts}) => {
-  
+
   //search box
   
     const [input,setInput] =useState("")
+  
     const searchInput =(e)=>{ 
-
-    setInput(e.target.value)
-   
-  }
-  const deleteContact = (id) => {
-    removeContacts(id);
     
-  };
+    setInput(e.target.value)
+    setCurrentPage(1);
+  }
+
+
+   // debouncing 
+
+  //  const debouncedvalue = useDebounce(searchInput,400)
+
+
+const filtered = contacts.filter((c) =>
+  `${c.email} ${c.name}`.toLowerCase().includes(input.toLowerCase())
+);
+
+const totalPage = Math.max(1, Math.ceil(filtered.length / numberOfItem));
+const safePage = Math.min(currentPage, totalPage);
+const startIndex = (safePage - 1) * numberOfItem;
+const currentContact = filtered.slice(startIndex, startIndex + numberOfItem);
 
   const renderList =
-    contacts &&
-    contacts
-      .filter((contact)=>
-     `${contact.email} ${contact.name}`
-        .toLowerCase()
-        .includes(input.toLowerCase()) 
-    )
-    .map((item, index) => (
+    currentContact.map((item) => (
       <div key={item.id}>
-        <ContactCard item={item} deleteContact={deleteContact} />
+        <ContactCard item={item} removeContacts={removeContacts} />
       </div>
     ));
   
@@ -51,7 +58,7 @@ const ContactList = ({ contacts, removeContacts}) => {
         </div>
         <div className="flex justify-baseline">
           <Link
-            to="/add"
+            to="/add" 
             className="rounded-md bg-amber-600 px-4 py-2 text-white hover:bg-amber-700"
           >
             Add contact
@@ -59,6 +66,13 @@ const ContactList = ({ contacts, removeContacts}) => {
         </div>
       </div>
       {renderList.length > 0 ? renderList :  "No contact available"}
+
+
+       <Pagination
+        currentPage={safePage}
+        totalPage={totalPage}
+        onPageChange={setCurrentPage}
+      />
     </div>
   );
 };
