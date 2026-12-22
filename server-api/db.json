@@ -1,4 +1,6 @@
+
 {
+
   "contact": [
     {
       "id": "EJYxWQDtY90",
@@ -88,7 +90,8 @@
     {
       "id": "meiYDkAQz0c",
       "name": "akhiilash",
-      "email": "akhilash@gmail.com"
+      "email": "akhilash@gmail.com",
+     
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
