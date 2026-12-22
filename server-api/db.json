@@ -1,11 +1,6 @@
 {
   "contact": [
     {
-      "id": "PQ0wJP8nZn4",
-      "name": "aswathi",
-      "email": "aswathi@gmail.com"
-    },
-    {
       "id": "EJYxWQDtY90",
       "name": "sayoojya",
       "email": "sayoojya@gmail.com"
@@ -89,6 +84,11 @@
       "id": "koUwcLbQmaQ",
       "name": "jinnu",
       "email": "jinnu@gmail.com"
+    },
+    {
+      "id": "meiYDkAQz0c",
+      "name": "akhiilash",
+      "email": "akhilash@gmail.com"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
