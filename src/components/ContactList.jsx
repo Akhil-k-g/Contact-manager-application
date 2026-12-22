@@ -1,30 +1,36 @@
-import React from "react";
+import React, { useEffect } from "react";
 import ContactCard from "./ContactCard";
 import { Link } from "react-router-dom";
 import {useState} from "react"
 import Pagination from "./Pagination";
 import { numberOfItem } from "./Constant";
+import useDebounce from "./Debouncing";
 const ContactList = ({ contacts, removeContacts,currentPage,setCurrentPage}) => {
 
 
-  //search box
+   
+    //search box and debouncing
   
     const [input,setInput] =useState("")
-  
+    const debouncedInput =useDebounce(input,400)
+
+
     const searchInput =(e)=>{ 
     
     setInput(e.target.value)
-    setCurrentPage(1);
-  }
+    
+    }
 
 
-   // debouncing 
+   useEffect(()=>{
+       setCurrentPage(1);
+    },[debouncedInput])
 
-  //  const debouncedvalue = useDebounce(searchInput,400)
+
 
 
 const filtered = contacts.filter((c) =>
-  `${c.email} ${c.name}`.toLowerCase().includes(input.toLowerCase())
+  `${c.email} ${c.name}`.toLowerCase().includes(debouncedInput.toLowerCase())
 );
 
 const totalPage = Math.max(1, Math.ceil(filtered.length / numberOfItem));

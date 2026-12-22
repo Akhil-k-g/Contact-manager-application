@@ -12,8 +12,7 @@ import { numberOfItem } from "./components/Constant";
 const App = () => {
 
   const [contacts, setContacts] = useState([]);
-  const [searchTerm, setSearchTerm] = useState("");
-  const [searchReasults, setSearchResults] = useState([]);
+
   const [currentPage,setCurrentPage] =useState(1)
 
  
