@@ -1,16 +1,39 @@
-# React + Vite
+# Contact Manager
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web app to manage contacts: add, edit, delete and search, with pagination and form validation.
 
-Currently, two official plugins are available:
+🔗 **Live demo:https://contact-manager-application-nu.vercel.app/ 
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+> The server runs on a free plan and sleeps when idle, so the first load can take up to a minute.
 
-## React Compiler
+## Features
+- Add, edit and delete contacts
+- Search by name or email (debounced)
+- Pagination (5 contacts per page)
+- React-hook-form with zod validation
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
+- **Frontend:** React (Vite), React Router, Axios, Tailwind CSS
+- **Backend:** json-server (REST API)
+- **Hosting:** Vercel (frontend), Render (API)
 
-## Expanding the ESLint configuration
+## Run locally
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+-bash
+# 1. Start the API
+cd server-api
+npm install
+npm run dev
+
+# 2. Start the app (in a new terminal, from the project root)
+npm install
+npm run dev
+
+
+The app opens at `http://localhost:5173`.
+
+## Environment variable
+`VITE_API_URL`: the API address. If not set, it uses `http://localhost:3000`.
+
+
+![Contact Manager home page](Homepage/Homepage.png)
